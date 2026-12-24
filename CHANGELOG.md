@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **HTML links open as pages again.** `pi-bridge` sent every `file://` link to the preview block, which
+  shows HTML as source. It now leaves `.html` and `.htm` links to Tern, which opens them in a browser
+  block. Other file links still open in the preview (#19).
+
 ## 1.2.0 - 2026-10-31
 
 **pi-tern targeted Tern 0.5.x; the Tern on this machine is 0.9.8.** This release closes that gap with

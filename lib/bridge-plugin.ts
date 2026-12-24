@@ -261,6 +261,7 @@ end
 -- Tern's default for a \`file://\` link is a full file block; sending \`how = "preview"\` instead
 -- means a clicked reference lands in the tab's preview block, which is small and keeps the
 -- focus. Holding shift asks for the split, so the full view is still one gesture away.
+-- HTML is left to Tern, which opens it as a page; a file block could only show its source.
 
 local function file_path_from_url(url)
 	if type(url) ~= "string" then return nil end
@@ -291,6 +292,7 @@ end
 local function on_link(link, _cx)
 	local path = file_path_from_url(type(link) == "table" and link.url or nil)
 	if not path then return nil end
+	if path:lower():match("%.html?$") then return nil end
 	local shift = type(link) == "table" and type(link.mods) == "table" and link.mods.shift
 	return { path = path, how = shift and "split" or "preview" }
 end
